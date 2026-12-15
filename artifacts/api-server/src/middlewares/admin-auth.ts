@@ -1,8 +1,4 @@
-import {
-  clerkClient,
-  getAuth,
-  type User,
-} from "@clerk/express";
+import { clerkClient, getAuth, type User } from "@clerk/express";
 import type { NextFunction, Request, Response } from "express";
 
 export type AdminIdentity = {
@@ -24,9 +20,8 @@ function getPrimaryEmail(user: User): string {
   const primary = user.emailAddresses.find(
     (address) => address.id === user.primaryEmailAddressId,
   );
-  return (primary?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? "")
-    .trim()
-    .toLowerCase();
+  const address = primary?.verification?.status === "verified" ? primary : null;
+  return (address?.emailAddress ?? "").trim().toLowerCase();
 }
 
 export async function getAdminIdentity(
