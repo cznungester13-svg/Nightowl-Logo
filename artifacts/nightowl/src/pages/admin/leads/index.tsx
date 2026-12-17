@@ -1,17 +1,47 @@
-import { useState } from "react";
-import { useListAdminLeads, LeadStatus } from "@workspace/api-client-react";
+import { useEffect, useState } from "react";
+import {
+  getListAdminLeadsQueryKey,
+  useListAdminLeads,
+  LeadStatus,
+} from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { format } from "date-fns";
 import { Search, Filter, Mail, ArrowRight, Inbox } from "lucide-react";
 
 export function AdminLeadsPage() {
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [status, setStatus] = useState<LeadStatus | "">("");
-  
-  const { data: leads, isLoading } = useListAdminLeads({ 
-    search: search || undefined, 
-    status: (status as LeadStatus) || undefined 
-  });
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setDebouncedSearch(search), 300);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
+
+  const params = {
+    search: debouncedSearch || undefined,
+    status: (status as LeadStatus) || undefined,
+  };
+
+  const {
+    data: leads,
+    isLoading,
+    isFetching,
+    isError,
+    error,
+    refetch,
+  } = useListAdminLeads(
+    params,
+    {
+      query: {
+        queryKey: getListAdminLeadsQueryKey(params),
+        retry: 1,
+        retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 5000),
+      },
+    },
+  );
+
+  const searchError = error instanceof Error ? error.message : "Unable to load leads.";
 
   return (
     <div className="space-y-6">
@@ -50,9 +80,21 @@ export function AdminLeadsPage() {
       </div>
 
       <div className="rounded-2xl border border-border bg-card overflow-hidden">
-        {isLoading ? (
+        {isLoading || (isFetching && !leads) ? (
           <div className="p-8 space-y-4">
             {[1, 2, 3].map(i => <div key={i} className="h-16 bg-secondary/50 rounded-lg animate-pulse" />)}
+          </div>
+        ) : isError ? (
+          <div className="p-16 text-center">
+            <h3 className="text-lg font-semibold mb-2">Unable to load leads</h3>
+            <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-5">{searchError}</p>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            >
+              Try again
+            </button>
           </div>
         ) : leads && leads.length > 0 ? (
           <div className="divide-y divide-border/50">
