@@ -8,10 +8,10 @@ import {
 } from "@workspace/api-zod";
 import { eq, or } from "drizzle-orm";
 import { Router, type IRouter, type Request } from "express";
-import { getOrCreateSettings } from "./public";
-import { getAdminIdentity, requireAdmin } from "../middlewares/admin-auth";
-import { getUncachableStripeClient } from "../stripeClient";
-import { getTrustedAppOrigin } from "../appOrigin";
+import { getOrCreateSettings } from "./public.js";
+import { getAdminIdentity, requireAdmin } from "../middlewares/admin-auth.js";
+import { getUncachableStripeClient } from "../stripeClient.js";
+import { getTrustedAppOrigin } from "../appOrigin.js";
 
 const router: IRouter = Router();
 

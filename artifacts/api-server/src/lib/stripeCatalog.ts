@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { getUncachableStripeClient } from "../stripeClient";
+import { getUncachableStripeClient } from "../stripeClient.js";
 
 export const NIGHTOWL_PRICE_LOOKUP_KEY = "nightowl_launch_monthly";
 

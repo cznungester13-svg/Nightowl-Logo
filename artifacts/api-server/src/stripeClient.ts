@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { StripeSync } from "stripe-replit-sync";
-import { classifyStripeSecretKey } from "./stripeSecret";
+import { classifyStripeSecretKey } from "./stripeSecret.js";
 
 const rawSecretKey = process.env.STRIPE_SECRET_KEY ?? "";
 

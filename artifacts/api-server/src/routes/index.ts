@@ -1,8 +1,8 @@
 import { Router, type IRouter } from "express";
-import healthRouter from "./health";
-import adminRouter from "./admin";
-import publicRouter from "./public";
-import billingRouter from "./billing";
+import healthRouter from "./health.js";
+import adminRouter from "./admin.js";
+import publicRouter from "./public.js";
+import billingRouter from "./billing.js";
 
 const router: IRouter = Router();
 

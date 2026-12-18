@@ -1,8 +1,8 @@
 import Stripe from "stripe";
 import { billingCustomersTable, db } from "@workspace/db";
 import { and, eq, inArray, isNull, lte, or } from "drizzle-orm";
-import { stripe } from "./stripeClient";
-import { logger } from "./lib/logger";
+import { stripe } from "./stripeClient.js";
+import { logger } from "./lib/logger.js";
 
 function subscriptionFields(subscription: Stripe.Subscription) {
   const periodEnd = subscription.items.data[0]?.current_period_end;

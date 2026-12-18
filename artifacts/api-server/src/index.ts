@@ -1,8 +1,8 @@
-import app from "./app";
-import { logger } from "./lib/logger";
+import app from "./app.js";
+import { logger } from "./lib/logger.js";
 import { runMigrations } from "stripe-replit-sync";
-import { getStripeSync } from "./stripeClient";
-import { getTrustedAppOrigin } from "./appOrigin";
+import { getStripeSync } from "./stripeClient.js";
+import { getTrustedAppOrigin } from "./appOrigin.js";
 
 const rawPort = process.env["PORT"];
 
