@@ -2,7 +2,6 @@ import express, { type Express, type Request, type Response } from "express";
 import { pinoHttp } from "pino-http";
 import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
-import router from "./routes/index.js";
 import { logger } from "./lib/logger.js";
 import {
   CLERK_PROXY_PATH,
@@ -88,6 +87,20 @@ app.use(
   })),
 );
 
-app.use("/api", router);
+app.get("/api/health", (_req: Request, res: Response) => {
+  res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
+});
+
+app.use(
+  "/api",
+  async (req: Request, res: Response, next): Promise<void> => {
+    try {
+      const { default: router } = await import("./routes/index.js");
+      router(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export default app;

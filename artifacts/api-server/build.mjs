@@ -18,10 +18,12 @@ async function buildAll() {
     entryPoints: {
       index: path.resolve(artifactDir, "src/index.ts"),
       app: path.resolve(artifactDir, "src/app.ts"),
+      vercelApp: path.resolve(artifactDir, "src/vercelApp.ts"),
     },
     platform: "node",
     bundle: true,
     format: "esm",
+    splitting: true,
     outdir: distDir,
     outExtension: { ".js": ".mjs" },
     logLevel: "info",
