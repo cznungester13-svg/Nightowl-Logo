@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://YOUR-BACKEND-URL-HERE/api/$1"
+      "destination": "https://nightowl-logo-api-server.vercel.app/api/$1"
     },
     {
       "source": "/(.*)",
