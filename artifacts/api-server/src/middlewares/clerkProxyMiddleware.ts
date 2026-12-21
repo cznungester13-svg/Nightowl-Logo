@@ -25,15 +25,8 @@ function isTrustedHost(host: string): boolean {
 export function getClerkProxyHost(req: {
   headers: IncomingHttpHeaders;
 }): string | undefined {
-  const forwarded = req.headers["x-forwarded-host"];
-  const raw = Array.isArray(forwarded) ? forwarded[0] : forwarded;
-  const firstHop = raw?.split(",")[0]?.trim();
-  if (firstHop && isTrustedHost(firstHop)) return firstHop;
-
-  const requestHost = req.headers.host?.trim();
-  if (requestHost && isTrustedHost(requestHost)) return requestHost;
-
-  return process.env.NODE_ENV === "production" ? CANONICAL_HOST : undefined;
+      void req;
+    return process.env.NODE_ENV === "production" ? CANONICAL_HOST : undefined;
 }
 
 export function clerkProxyMiddleware(): RequestHandler {
