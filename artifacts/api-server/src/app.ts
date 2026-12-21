@@ -1,4 +1,9 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, {
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import { pinoHttp } from "pino-http";
 import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
@@ -8,7 +13,6 @@ import {
   clerkProxyMiddleware,
   getClerkProxyHost,
 } from "./middlewares/clerkProxyMiddleware.js";
-import { WebhookHandlers } from "./webhookHandlers.js";
 
 const app: Express = express();
 
@@ -47,6 +51,10 @@ app.post(
       const normalizedSignature = Array.isArray(signature)
         ? signature[0]
         : signature;
+      // Loaded lazily: webhookHandlers statically imports the database and
+      // Stripe client, both of which throw at import time when unconfigured.
+      // A static import would take down every non-health route with them.
+      const { WebhookHandlers } = await import("./webhookHandlers.js");
       await WebhookHandlers.processWebhook(req.body as Buffer, normalizedSignature);
       res.status(200).json({ received: true });
     } catch (error) {
@@ -102,5 +110,17 @@ app.use(
     }
   },
 );
+
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ error: "Not found." });
+});
+
+// JSON error responses instead of Express's default HTML error page.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+app.use((error: unknown, req: Request, res: Response, _next: NextFunction) => {
+  logger.error({ err: error }, "Unhandled API error");
+  if (res.headersSent) return;
+  res.status(500).json({ error: "Internal server error." });
+});
 
 export default app;
