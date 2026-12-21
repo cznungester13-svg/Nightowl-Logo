@@ -4,7 +4,7 @@ import { createProxyMiddleware } from "http-proxy-middleware";
 
 const CLERK_FAPI = "https://frontend-api.clerk.dev";
 export const CLERK_PROXY_PATH = "/api/__clerk";
-const CANONICAL_HOST = "www.nightowlagent.org";
+const CANONICAL_HOST = "nightowlagent.org";
 
 function isTrustedHost(host: string): boolean {
   const hostname = host.toLowerCase().split(":")[0];
