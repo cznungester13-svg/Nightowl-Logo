@@ -1,13 +1,9 @@
 import { useEffect, useRef } from "react";
 import { ClerkProvider, useClerk } from "@clerk/react";
-import { publishableKeyFromHost } from "@clerk/react/internal";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 
-const clerkPubKey = publishableKeyFromHost(
-  window.location.hostname,
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY,
-);
+const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 const clerkProxyUrl = undefined;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
