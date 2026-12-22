@@ -18,6 +18,7 @@ import { AdminLeadDetailPage } from '@/pages/admin/leads/detail';
 import { AdminSettingsPage } from '@/pages/admin/settings';
 import { AdminAnalyticsPage } from '@/pages/admin/analytics';
 import { AdminBillingPage } from '@/pages/admin/billing';
+import { PrivacyPage, TermsPage } from '@/pages/legal';
 
 // Layouts and Auth
 import { ClerkProviderWithRoutes } from '@/components/auth/clerk-provider';
@@ -40,6 +41,8 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/billing/success" component={BillingSuccessPage} />
           <Route path="/billing/cancel" component={BillingCancelPage} />
+          <Route path="/privacy" component={PrivacyPage} />
+          <Route path="/terms" component={TermsPage} />
           
           <Route path="/sign-in/*?" component={SignInPage} />
           <Route path="/sign-up/*?" component={SignUpPage} />
