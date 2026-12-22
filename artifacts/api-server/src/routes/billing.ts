@@ -246,7 +246,7 @@ router.post(
             },
           },
           {
-            idempotencyKey: `nightowl-checkout:${userId}:${Math.floor(Date.now() / 3_600_000)}`,
+            idempotencyKey: `nightowl-checkout:${userId}:${priceId}:${Math.floor(Date.now() / 600_000)}`,
           },
         ));
       if (!session.url) {
